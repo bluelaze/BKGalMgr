@@ -206,12 +206,6 @@ public static class ImageLoadHelper
         newCts.Dispose();
     }
 
-    // 初始化 MemoryCache，并设置总容量上限
-    // 这里的 Size 是相对单位，我们在存入缓存时指定每个项目占据的 Size
-    private static readonly MemoryCache FileCache = new MemoryCache(
-        new MemoryCacheOptions { SizeLimit = 512 * 1024 * 1024 }
-    );
-
     private static async Task<BitmapImage> LoadAndDecodeAsync(
         string filePath,
         int targetWidth,
@@ -236,26 +230,10 @@ public static class ImageLoadHelper
         if (!File.Exists(filePath))
             return null;
 
-        byte[] imageBytes = [];
-        if (bitmapCreateOptions == BitmapCreateOptions.IgnoreImageCache)
-        {
-            imageBytes = await File.ReadAllBytesAsync(filePath);
-        }
-        else if (!FileCache.TryGetValue(filePath, out imageBytes))
-        {
-            imageBytes = await File.ReadAllBytesAsync(filePath);
-            var cacheEntryOptions = new MemoryCacheEntryOptions()
-                .SetSize(imageBytes.Length)
-                .SetSlidingExpiration(TimeSpan.FromMinutes(5));
-            FileCache.Set(filePath, imageBytes, cacheEntryOptions);
-        }
-
+        using var fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var randomAccessStream = fileStream.AsRandomAccessStream();
         if (token.IsCancellationRequested)
             return null;
-
-        // 每次解码都新建一个 MemoryStream 包装字节数组，确保并发读取时流指针互不干扰
-        using var stream = new MemoryStream(imageBytes);
-        using var randomAccessStream = stream.AsRandomAccessStream();
 
         // 笔电一般屏幕 DPI 在 150% 左右，就默认1.5倍，避免每次都去获取屏幕DPI
         var bitmap = new BitmapImage
