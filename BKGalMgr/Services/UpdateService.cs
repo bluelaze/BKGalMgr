@@ -84,18 +84,13 @@ public class UpdateService
                     try
                     {
                         RiasesStatusChangedEvent(UpdateStatus.Checking);
-                        // https://octokitnet.readthedocs.io/en/documentation/http-client/#proxy-support
-                        var client = new Octokit.GitHubClient(
-                            new Octokit.Connection(new Octokit.ProductHeaderValue("BKGalMgr"))
-                        );
-                        var release = await client.Repository.Release.GetLatest("bluelaze", "BKGalMgr");
-                        var lastVersion = Version.Parse(release.TagName.Substring(1));
-                        if (lastVersion > Assembly.GetEntryAssembly().GetName().Version)
+                        var release = await DevWinUI.UpdateHelper.CheckUpdateAsync("bluelaze", "BKGalMgr");
+                        if (release.StableRelease.IsExistNewVersion)
                         {
-                            var asset = release.Assets.Where(t => t.Name.EndsWith("x64.zip")).First();
-                            LastVersionUrl = asset.BrowserDownloadUrl;
+                            var asset = release.StableRelease.Assets.Where(t => t.Name.EndsWith("x64.zip")).First();
+                            LastVersionUrl = asset.Url;
                             LastVersionZipPath = Path.Combine(UpdateFolder, asset.Name);
-                            RiasesStatusChangedEvent(UpdateStatus.DownloadNewVersion, release.TagName);
+                            RiasesStatusChangedEvent(UpdateStatus.DownloadNewVersion, release.StableRelease.TagName);
                         }
                         else
                         {

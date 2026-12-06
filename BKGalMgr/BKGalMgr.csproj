@@ -90,7 +90,6 @@
         <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
         <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
         <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-        <PackageReference Include="Octokit" Version="14.0.0" />
         <PackageReference Include="RestSharp" Version="114.1.0" />
         <PackageReference Include="System.Interactive.Async" Version="7.0.1" />
         <PackageReference Include="System.Management" Version="11.0.0" />
