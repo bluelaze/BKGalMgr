@@ -46,7 +46,7 @@ public static class WindowExtension
     }
 
     // https://stackoverflow.com/questions/71546846/open-app-always-in-the-center-of-the-display-windows-11-winui-3
-    public static void CenterToScreen(this Window window)
+    public static void CenterToScreen(this Window window, double? width, double? height)
     {
         if (window.AppWindow is not null)
         {
@@ -54,9 +54,12 @@ public static class WindowExtension
             if (displayArea is not null)
             {
                 var CenteredPosition = window.AppWindow.Position;
-                CenteredPosition.X = ((displayArea.WorkArea.Width - window.AppWindow.Size.Width) / 2);
-                CenteredPosition.Y = ((displayArea.WorkArea.Height - window.AppWindow.Size.Height) / 2);
-                window.AppWindow.Move(CenteredPosition);
+                var scalingFactor = window.GetWindowScale();
+                var w = width.HasValue ? (int)(width.Value * scalingFactor) : window.AppWindow.Size.Width;
+                var h = height.HasValue ? (int)(height.Value * scalingFactor) : window.AppWindow.Size.Height;
+                window.AppWindow.MoveAndResize(
+                    new((displayArea.WorkArea.Width - w) / 2, (displayArea.WorkArea.Height - h) / 2, w, h)
+                );
             }
         }
     }

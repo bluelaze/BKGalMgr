@@ -57,11 +57,9 @@ public sealed partial class MainWindow : Window
         //SetTitleBar(app_titlebar_grid);
         AppWindow.Title = "BKGalMgr";
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "BKGalMgr.ico"));
-        var scale = this.GetWindowScale();
-        AppWindow.ResizeClient(new((int)(1600 * scale), (int)(880 * scale)));
         AppWindow.Changed += AppWindow_Changed;
         AppWindow.Closing += AppWindow_Closing;
-        this.CenterToScreen();
+        this.CenterToScreen(1600, 880);
 
         main_root_frame.Navigate(typeof(MainPage), null, new DrillInNavigationTransitionInfo());
 
