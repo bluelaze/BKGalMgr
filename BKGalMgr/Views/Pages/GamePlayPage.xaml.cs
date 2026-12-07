@@ -280,6 +280,9 @@ public sealed partial class GamePlayPage : Page
             }
             else
             {
+                if (!childProcesses.Any())
+                    childProcesses = gameProcess.GetChildProcesses();
+
                 foreach (var c in childProcesses)
                 {
                     if (c.FindMainWindowProcess() is Process p)
@@ -287,6 +290,12 @@ public sealed partial class GamePlayPage : Page
                         mainWindowProcess.value = p;
                         break;
                     }
+                }
+                // 像是花钟1的汉化，会让汉化exe拉起游戏exe，
+                // 游戏exe显示出窗口会等一会，导致识别不到
+                if (childProcesses.Any() && mainWindowProcess.value == null)
+                {
+                    mainWindowProcess.value = childProcesses.First();
                 }
             }
             // 如果没找到，就直接等待原始进程结束
