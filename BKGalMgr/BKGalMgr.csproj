@@ -92,7 +92,7 @@
         <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
         <PackageReference Include="RestSharp" Version="114.1.0" />
         <PackageReference Include="System.Interactive.Async" Version="7.0.1" />
-        <PackageReference Include="System.Management" Version="11.0.0" />
+        <PackageReference Include="System.Management" Version="10.0.15" />
         <PackageReference Include="System.Reactive.Async" Version="6.0.0-alpha.18" />
         <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
         <Manifest Include="$(ApplicationManifest)" />
