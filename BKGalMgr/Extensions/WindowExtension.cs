@@ -53,12 +53,19 @@ public static class WindowExtension
             DisplayArea displayArea = DisplayArea.GetFromWindowId(window.GetWindowId(), DisplayAreaFallback.Nearest);
             if (displayArea is not null)
             {
+                if (width.HasValue || height.HasValue)
+                {
+                    var scalingFactor = window.GetWindowScale();
+                    var w = width.HasValue ? (int)(width.Value * scalingFactor) : window.AppWindow.ClientSize.Width;
+                    var h = height.HasValue ? (int)(height.Value * scalingFactor) : window.AppWindow.ClientSize.Height;
+                    window.AppWindow.ResizeClient(new(w, h));
+                }
                 var CenteredPosition = window.AppWindow.Position;
-                var scalingFactor = window.GetWindowScale();
-                var w = width.HasValue ? (int)(width.Value * scalingFactor) : window.AppWindow.Size.Width;
-                var h = height.HasValue ? (int)(height.Value * scalingFactor) : window.AppWindow.Size.Height;
-                window.AppWindow.MoveAndResize(
-                    new((displayArea.WorkArea.Width - w) / 2, (displayArea.WorkArea.Height - h) / 2, w, h)
+                window.AppWindow.Move(
+                    new(
+                        (displayArea.WorkArea.Width - window.AppWindow.Size.Width) / 2,
+                        (displayArea.WorkArea.Height - window.AppWindow.Size.Height) / 2
+                    )
                 );
             }
         }
