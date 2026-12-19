@@ -51,7 +51,7 @@ public partial class LocalizationInfo : ObservableObject
         if (!File.Exists(path))
             return null;
 
-        var localizationInfo = JsonMisc.Deserialize<LocalizationInfo>(File.ReadAllText(path));
+        var localizationInfo = JsonMisc.Deserialize<LocalizationInfo>(File.ReadAllBytes(path));
         if (localizationInfo == null)
             return null;
 

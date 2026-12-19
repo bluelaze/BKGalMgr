@@ -255,7 +255,7 @@ public partial class GameInfo : ObservableObject, IImageItem
         if (!File.Exists(jsonPath))
             return null;
 
-        var gameInfo = JsonMisc.Deserialize<GameInfo>(File.ReadAllText(jsonPath));
+        var gameInfo = JsonMisc.Deserialize<GameInfo>(File.ReadAllBytes(jsonPath));
         if (gameInfo == null)
         {
             App.ShowErrorMessage($"Game open failed: {jsonPath}");

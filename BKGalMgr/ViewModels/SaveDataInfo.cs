@@ -41,7 +41,7 @@ public partial class SaveDataInfo : ObservableObject
         if (!File.Exists(path))
             return null;
 
-        var savedataInfo = JsonMisc.Deserialize<SaveDataInfo>(File.ReadAllText(path));
+        var savedataInfo = JsonMisc.Deserialize<SaveDataInfo>(File.ReadAllBytes(path));
         if (savedataInfo == null)
             return null;
 

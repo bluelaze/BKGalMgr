@@ -132,7 +132,7 @@ public partial class RepositoryInfo : ObservableObject
 
         RepositoryInfo repository = null;
         if (IsExistedRepository(folderPath))
-            repository = JsonMisc.Deserialize<RepositoryInfo>(File.ReadAllText(jsonPath));
+            repository = JsonMisc.Deserialize<RepositoryInfo>(File.ReadAllBytes(jsonPath));
         if (repository == null)
         {
             repository = defaultValue ?? new RepositoryInfo() { Name = "Ciallo～(∠・ω< )⌒☆", FolderPath = folderPath };

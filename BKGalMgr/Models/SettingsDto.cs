@@ -46,7 +46,7 @@ public class SettingsDto
 
         try
         {
-            return JsonMisc.Deserialize<Settings>(File.ReadAllText(SettingsFilePath));
+            return JsonMisc.Deserialize<Settings>(File.ReadAllBytes(SettingsFilePath));
         }
         catch (Exception e)
         {

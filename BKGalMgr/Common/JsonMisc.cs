@@ -40,6 +40,16 @@ public class JsonMisc
         return default(T);
     }
 
+    public static T Deserialize<T>(byte[] data)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<T>(data);
+        }
+        catch { }
+        return default(T);
+    }
+
     public static T CloneObject<T>(T obj)
     {
         return Deserialize<T>(Serialize(obj));

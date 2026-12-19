@@ -51,7 +51,7 @@ public partial class SourceInfo : ObservableObject
         if (!File.Exists(path))
             return null;
 
-        var sourceInfo = JsonMisc.Deserialize<SourceInfo>(File.ReadAllText(path));
+        var sourceInfo = JsonMisc.Deserialize<SourceInfo>(File.ReadAllBytes(path));
         if (sourceInfo == null)
             return null;
 

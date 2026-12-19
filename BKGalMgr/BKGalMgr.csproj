@@ -19,6 +19,7 @@
         <WindowsPackageType>None</WindowsPackageType>
         <WindowsAppSdkSelfContained Condition="'$(Configuration)' == 'Release'">true</WindowsAppSdkSelfContained>
         <EnableMsixTooling>true</EnableMsixTooling>
+        <PublishReadyToRun>true</PublishReadyToRun>
         <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
         <NoWarn>NU1701;NU1702;</NoWarn>
         <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>

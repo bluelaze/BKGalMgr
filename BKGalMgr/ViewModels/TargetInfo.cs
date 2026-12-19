@@ -92,7 +92,7 @@ public partial class TargetInfo : ObservableObject
         if (!File.Exists(path))
             return null;
 
-        var targetInfo = JsonMisc.Deserialize<TargetInfo>(File.ReadAllText(path));
+        var targetInfo = JsonMisc.Deserialize<TargetInfo>(File.ReadAllBytes(path));
         if (targetInfo == null)
             return null;
 
