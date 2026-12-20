@@ -61,16 +61,17 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
         <ContentPresenter x:Name="PART_IconVisual"
-                          Margin="{ThemeResource SelectorBarItemIconVisualMargin}"
-                          VerticalAlignment="Center"
-                          Content="{x:Bind Icon, Mode=OneWay}"
-                          Foreground="{x:Bind Foreground, Mode=OneWay}"
-                          RenderTransformOrigin="0.5,0.5">
-            <ContentPresenter.RenderTransform>
-                <ScaleTransform x:Name="IconTransform" ScaleX="{ThemeResource SelectorBarItemIconScale}" ScaleY="{ThemeResource SelectorBarItemIconScale}" />
-            </ContentPresenter.RenderTransform>
+                          VerticalContentAlignment="Center"
+                          Foreground="{x:Bind Foreground, Mode=OneWay}">
+            <TextBlock Padding="0,1,0,0"
+                       FontSize="{x:Bind FontSize, Mode=OneWay}"
+                       FontWeight="{x:Bind FontWeight, Mode=OneWay}"
+                       Style="{StaticResource IconTextStyle}"
+                       Text="{x:Bind Glyph, Mode=OneWay}" />
         </ContentPresenter>
         <TextBlock x:Name="PART_TextVisual"
+                   Padding="{x:Bind TextPadding, Mode=OneWay}"
+                   VerticalAlignment="Center"
                    FontFamily="{x:Bind FontFamily, Mode=OneWay}"
                    FontSize="{x:Bind FontSize, Mode=OneWay}"
                    FontWeight="{x:Bind FontWeight, Mode=OneWay}"

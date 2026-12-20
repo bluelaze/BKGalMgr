@@ -87,12 +87,14 @@
                     <DataTemplate x:DataType="vm:SourceInfo">
                         <StackPanel Style="{StaticResource ListViewStackItemStyle}">
                             <TextBlock Text="{Binding Name}" />
-                            <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{Binding CreateDate}" />
-                            <controls:IconTextBlock Text="Local Emulator" Visibility="{Binding EnableLocalEmulator}">
-                                <controls:IconTextBlock.Icon>
-                                    <FontIcon Margin="0,-6,0,0" Glyph="LE" />
-                                </controls:IconTextBlock.Icon>
-                            </controls:IconTextBlock>
+                            <controls:IconTextBlock Glyph="&#xEC92;"
+                                                    Text="{Binding CreateDate}"
+                                                    TextPadding="0,0,0,2" />
+                            <controls:IconTextBlock Margin="0,-4,0,0"
+                                                    Glyph="LE"
+                                                    Text="Local Emulator"
+                                                    TextPadding="0,3,0,0"
+                                                    Visibility="{Binding EnableLocalEmulator}" />
                             <TextBlock Text="{Binding Description}" />
                         </StackPanel>
                     </DataTemplate>
@@ -110,12 +112,14 @@
                     <DataTemplate x:DataType="vm:LocalizationInfo">
                         <StackPanel Style="{StaticResource ListViewStackItemStyle}">
                             <TextBlock Text="{Binding Name}" />
-                            <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{Binding CreateDate}" />
-                            <controls:IconTextBlock Text="Local Emulator" Visibility="{Binding EnableLocalEmulator}">
-                                <controls:IconTextBlock.Icon>
-                                    <FontIcon Margin="0,-6,0,0" Glyph="LE" />
-                                </controls:IconTextBlock.Icon>
-                            </controls:IconTextBlock>
+                            <controls:IconTextBlock Glyph="&#xEC92;"
+                                                    Text="{Binding CreateDate}"
+                                                    TextPadding="0,0,0,2" />
+                            <controls:IconTextBlock Margin="0,-4,0,0"
+                                                    Glyph="LE"
+                                                    Text="Local Emulator"
+                                                    TextPadding="0,3,0,0"
+                                                    Visibility="{Binding EnableLocalEmulator}" />
                             <TextBlock Text="{Binding Description}" />
                         </StackPanel>
                     </DataTemplate>

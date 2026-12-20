@@ -2,14 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -20,14 +18,14 @@ namespace BKGalMgr.Views.Controls;
 
 public sealed partial class IconTextBlock : UserControl
 {
-    public IconElement Icon
+    public string Glyph
     {
-        get { return (IconElement)GetValue(IconProperty); }
-        set { SetValue(IconProperty, value); }
+        get { return (string)GetValue(GlyphProperty); }
+        set { SetValue(GlyphProperty, value); }
     }
-    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
-        nameof(Icon),
-        typeof(IconElement),
+    public static readonly DependencyProperty GlyphProperty = DependencyProperty.Register(
+        nameof(Glyph),
+        typeof(string),
         typeof(IconTextBlock),
         new PropertyMetadata(null)
     );
@@ -42,6 +40,18 @@ public sealed partial class IconTextBlock : UserControl
         typeof(string),
         typeof(IconTextBlock),
         new PropertyMetadata(default(string))
+    );
+
+    public Thickness TextPadding
+    {
+        get { return (Thickness)GetValue(TextPaddingProperty); }
+        set { SetValue(TextPaddingProperty, value); }
+    }
+    public static readonly DependencyProperty TextPaddingProperty = DependencyProperty.Register(
+        nameof(TextPadding),
+        typeof(Thickness),
+        typeof(IconTextBlock),
+        new PropertyMetadata(default(Thickness))
     );
 
     public IconTextBlock()

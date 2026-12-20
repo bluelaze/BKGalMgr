@@ -171,6 +171,11 @@
                             <Setter Property="Padding" Value="10,2,4,2" />
                         </Style>
                     </ListView.ItemContainerStyle>
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsStackPanel CacheLength="1" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="vm:GameInfo">
                             <UserControl>
@@ -350,13 +355,13 @@
                                             <controls:IconTextBlock Grid.Column="3"
                                                                     Margin="8,0,0,0"
                                                                     Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                                    Icon="{mui:FontIcon Glyph='&#xE768;'}"
+                                                                    Glyph="&#xE768;"
                                                                     Text="{x:Bind LastPlayDate, Mode=OneWay}" />
                                             <controls:IconTextBlock x:Name="playedtime_IconTextBlock"
                                                                     Grid.Column="4"
                                                                     Margin="8,0,0,0"
                                                                     Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                                    Icon="{mui:FontIcon Glyph='&#xE7FC;'}"
+                                                                    Glyph="&#xE7FC;"
                                                                     Tapped="playedtime_IconTextBlock_Tapped"
                                                                     Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
                                         </Grid>
@@ -442,10 +447,13 @@
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate x:DataType="vm:TargetInfo">
                                                 <UserControl>
-                                                    <StackPanel Background="Transparent" Spacing="4">
+                                                    <StackPanel Background="Transparent">
                                                         <StackPanel.Resources>
                                                             <!--  用style设置不生效，不知道是不是因为IconTextBlock直接绑定了SelectorBarItemForeground导致的  -->
                                                             <SolidColorBrush x:Key="SelectorBarItemForeground" Color="{ThemeResource NpTextColorPrimary}" />
+                                                            <Style TargetType="controls:IconTextBlock">
+                                                                <Setter Property="Height" Value="20" />
+                                                            </Style>
                                                         </StackPanel.Resources>
                                                         <StackPanel.ContextFlyout>
                                                             <MenuFlyout>
@@ -472,7 +480,7 @@
                                                                     </VisualState.StateTriggers>
                                                                     <VisualState.Setters>
                                                                         <Setter Target="playedtime_IconTextBlock.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
-                                                                        <Setter Target="playedtime_IconTextBlock.Icon" Value="{mui:FontIcon Glyph=&#xE769;}" />
+                                                                        <Setter Target="playedtime_IconTextBlock.Glyph" Value="&#xE769;" />
                                                                         <Setter Target="capture_hotkey_IconTextBlock.Visibility" Value="Visible" />
                                                                     </VisualState.Setters>
                                                                 </VisualState>
@@ -481,30 +489,37 @@
                                                                         <mtriggers:IsEqualStateTrigger Value="{Binding IsArchive}" To="True" />
                                                                     </VisualState.StateTriggers>
                                                                     <VisualState.Setters>
-                                                                        <Setter Target="target_fonticon.Glyph" Value="&#xE82D;" />
+                                                                        <Setter Target="target_fonticon.Text" Value="&#xE82D;" />
                                                                         <Setter Target="target_fonticon.Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
                                                                     </VisualState.Setters>
                                                                 </VisualState>
                                                             </VisualStateGroup>
                                                         </VisualStateManager.VisualStateGroups>
-                                                        <controls:IconTextBlock Text="{x:Bind Name, Mode=OneWay}">
-                                                            <controls:IconTextBlock.Icon>
-                                                                <FontIcon x:Name="target_fonticon" Glyph="&#xE736;" />
-                                                            </controls:IconTextBlock.Icon>
-                                                        </controls:IconTextBlock>
-                                                        <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{x:Bind CreateDate, Mode=OneTime}" />
-                                                        <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xE768;'}" Text="{x:Bind LastPlayDate, Mode=OneWay}" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock x:Name="target_fonticon"
+                                                                       FontSize="14"
+                                                                       Foreground="{ThemeResource NpTextColorPrimary}"
+                                                                       Style="{StaticResource IconTextStyle}"
+                                                                       Text="&#xE736;" />
+                                                            <TextBlock Height="20"
+                                                                       Foreground="{ThemeResource NpTextColorPrimary}"
+                                                                       Text="{x:Bind Name, Mode=OneWay}" />
+                                                        </StackPanel>
+                                                        <controls:IconTextBlock Glyph="&#xEC92;"
+                                                                                Text="{x:Bind CreateDate, Mode=OneTime}"
+                                                                                TextPadding="0,0,0,2" />
+                                                        <controls:IconTextBlock Glyph="&#xE768;" Text="{x:Bind LastPlayDate, Mode=OneWay}" />
                                                         <controls:IconTextBlock x:Name="playedtime_IconTextBlock"
-                                                                                Padding="0"
-                                                                                Icon="{mui:FontIcon Glyph='&#xE7FC;'}"
+                                                                                Glyph="&#xE7FC;"
                                                                                 Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
-                                                        <controls:IconTextBlock Text="Local Emulator" Visibility="{x:Bind EnableLocalEmulator, Mode=OneWay}">
-                                                            <controls:IconTextBlock.Icon>
-                                                                <FontIcon Margin="0,-6,0,0" Glyph="LE" />
-                                                            </controls:IconTextBlock.Icon>
-                                                        </controls:IconTextBlock>
+                                                        <controls:IconTextBlock Height="16"
+                                                                                Glyph="LE"
+                                                                                Text="Local Emulator"
+                                                                                TextPadding="0,3,0,0"
+                                                                                Visibility="{x:Bind EnableLocalEmulator, Mode=OneWay}" />
                                                         <controls:IconTextBlock x:Name="capture_hotkey_IconTextBlock"
-                                                                                Icon="{mui:FontIcon Glyph='&#xF406;'}"
+                                                                                Margin="0,4,0,0"
+                                                                                Glyph="&#xF406;"
                                                                                 Text="{x:Bind ScreenCaptureHotkey, Mode=OneWay}"
                                                                                 Visibility="Collapsed" />
                                                     </StackPanel>
@@ -520,7 +535,8 @@
                                             Background="Transparent"
                                             BorderBrush="{x:Null}"
                                             Click="play_Button_Click"
-                                            Content="{mui:FontIcon Glyph=&#xE76C;}"
+                                            Content="{mui:FontIcon FontSize=16,
+                                                                   Glyph=&#xE76C;}"
                                             CornerRadius="0" />
                                     <FontIcon Grid.Column="3"
                                               Margin="0,4,4,0"
@@ -551,6 +567,7 @@
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ItemsWrapGrid HorizontalAlignment="Center"
+                                           CacheLength="1"
                                            MaximumRowsOrColumns="6"
                                            Orientation="Horizontal" />
                         </ItemsPanelTemplate>
@@ -780,22 +797,25 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon Margin="0,0,4,0"
-                                                      FontSize="11"
-                                                      Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                      Glyph="&#xE768;" />
+                                            <TextBlock Margin="0,0,4,0"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                                       Style="{StaticResource IconTextStyle}"
+                                                       Text="&#xE768;" />
                                             <TextBlock Grid.Column="1" Text="{x:Bind LastPlayDate, Mode=OneWay}" />
-                                            <FontIcon Grid.Column="2"
-                                                      HorizontalAlignment="Center"
-                                                      FontSize="11"
-                                                      Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                                      Glyph="&#xE840;"
-                                                      Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <FontIcon Grid.Column="3"
-                                                      Margin="0,0,4,0"
-                                                      FontSize="11"
-                                                      Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                      Glyph="&#xE7FC;" />
+                                            <TextBlock Grid.Column="2"
+                                                       HorizontalAlignment="Center"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                       Style="{StaticResource IconTextStyle}"
+                                                       Text="&#xE840;"
+                                                       Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            <TextBlock Grid.Column="3"
+                                                       Margin="0,0,4,0"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                                       Style="{StaticResource IconTextStyle}"
+                                                       Text="&#xE7FC;" />
                                             <TextBlock Grid.Column="4" Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
                                         </Grid>
                                     </Grid>

@@ -48,7 +48,7 @@
                         BorderBrush="Transparent"
                         Click="pick_savedata_folder_Button_Click"
                         Visibility="{x:Bind pick_savedata_folder_TextBox.FocusState, Mode=OneWay, Converter={StaticResource FocusStateToVisibilityConverter}}">
-                    <FontIcon FontSize="16" Glyph="&#xE712;" />
+                    <FontIcon FontSize="{ThemeResource TextBoxIconFontSize}" Glyph="&#xE712;" />
                 </Button>
             </Grid>
         </mcontrols:SettingsCard>

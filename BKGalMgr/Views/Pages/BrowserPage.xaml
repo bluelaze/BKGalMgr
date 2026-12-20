@@ -384,6 +384,7 @@
             <GridView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <ItemsWrapGrid HorizontalAlignment="Center"
+                                   CacheLength="1"
                                    MaximumRowsOrColumns="6"
                                    Orientation="Horizontal" />
                 </ItemsPanelTemplate>
@@ -599,22 +600,25 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <FontIcon Margin="0,0,4,0"
-                                              FontSize="11"
-                                              Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                              Glyph="&#xE768;" />
+                                    <TextBlock Margin="0,0,4,0"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                               Style="{StaticResource IconTextStyle}"
+                                               Text="&#xE768;" />
                                     <TextBlock Grid.Column="1" Text="{x:Bind LastPlayDate, Mode=OneWay}" />
-                                    <FontIcon Grid.Column="2"
-                                              HorizontalAlignment="Center"
-                                              FontSize="11"
-                                              Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                              Glyph="&#xE840;"
-                                              Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                    <FontIcon Grid.Column="3"
-                                              Margin="0,0,4,0"
-                                              FontSize="11"
-                                              Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                              Glyph="&#xE7FC;" />
+                                    <TextBlock Grid.Column="2"
+                                               HorizontalAlignment="Center"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                               Style="{StaticResource IconTextStyle}"
+                                               Text="&#xE840;"
+                                               Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <TextBlock Grid.Column="3"
+                                               Margin="0,0,4,0"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                               Style="{StaticResource IconTextStyle}"
+                                               Text="&#xE7FC;" />
                                     <TextBlock Grid.Column="4" Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
                                 </Grid>
                             </Grid>

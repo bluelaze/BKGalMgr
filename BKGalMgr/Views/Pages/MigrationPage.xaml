@@ -63,9 +63,9 @@
                                      FontWeight="Bold"
                                      Foreground="{ThemeResource NpTextColorPrimaryBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{x:Bind CreateDate, Mode=OneTime}" />
-                        <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xE768;'}" Text="{x:Bind LastPlayDate, Mode=OneTime}" />
-                        <controls:IconTextBlock Icon="{mui:FontIcon Glyph='&#xE7FC;'}" Text="{x:Bind PlayedTime, Mode=OneTime, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
+                        <controls:IconTextBlock Glyph="&#xEC92;" Text="{x:Bind CreateDate, Mode=OneTime}" />
+                        <controls:IconTextBlock Glyph="&#xE768;" Text="{x:Bind LastPlayDate, Mode=OneTime}" />
+                        <controls:IconTextBlock Glyph="&#xE7FC;" Text="{x:Bind PlayedTime, Mode=OneTime, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Uid="Library_GameInfo_Company" />

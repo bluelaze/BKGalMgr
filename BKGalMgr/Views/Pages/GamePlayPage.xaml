@@ -43,6 +43,7 @@
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
             <Setter Property="BorderBrush" Value="{x:Null}" />
         </Style>
+        <x:Double x:Key="BottomButtonIconSize">18</x:Double>
     </Page.Resources>
     <Grid x:Name="root_Grid">
         <Grid.Resources>
@@ -73,9 +74,7 @@
                         <Setter Target="screen_capture_Button.IsEnabled" Value="True" />
 
                         <Setter Target="play_Button.Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
-                        <Setter Target="play_Button.Content" Value="{mui:FontIcon Glyph=&#xE769;}" />
-
-                        <Setter Target="play_Button.Content" Value="{mui:FontIcon Glyph=&#xE769;}" />
+                        <Setter Target="play_Button.Content" Value="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize}, Glyph=&#xE769;}" />
                     </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="PauseState">
@@ -89,7 +88,7 @@
                         <Setter Target="screen_capture_Button.IsEnabled" Value="True" />
 
                         <Setter Target="play_Button.Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
-                        <Setter Target="play_Button.Content" Value="{mui:FontIcon Glyph=&#xE768;}" />
+                        <Setter Target="play_Button.Content" Value="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize}, Glyph=&#xE768;}" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -470,17 +469,20 @@
                         Spacing="10">
                 <Button x:Name="gallery_Button"
                         Click="gallery_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xE8B9;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xE8B9;}"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="GALLERY" />
                 <Button x:Name="special_Button"
                         Click="special_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xECA5;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xECA5;}"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="SPECIAL" />
                 <Button x:Name="screenshot_Button"
                         Click="screenshot_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xF408;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xF408;}"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="SCREENSHOT" />
                 <TextBlock x:Name="played_time_TextBlock"
@@ -495,7 +497,7 @@
                         Spacing="10">
                 <Button x:Name="le_Button"
                         Content="LE"
-                        FontSize="18"
+                        FontSize="{StaticResource BottomButtonIconSize}"
                         IsEnabled="{x:Bind ViewModel.Settings.LocalEmulator.LEProcPath, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}}"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="Local Emulator">
@@ -511,12 +513,14 @@
                         Padding="0"
                         BorderBrush="{x:Null}"
                         Click="play_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xF5B0;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xF5B0;}"
                         CornerRadius="20"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 <Button x:Name="stop_Button"
                         Click="stop_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xE71A;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xE71A;}"
                         IsEnabled="False"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="Stop" />
@@ -530,24 +534,24 @@
                         Spacing="10">
                 <Button x:Name="targets_Button"
                         Click="targets_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xEA37;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xEA37;}"
                         Style="{StaticResource BottomButtonStyle}" />
-                <!--<Button x:Name="favorite_Button"
-                        Content="{mui:FontIcon Glyph=&#xEB51;}"
-                        Style="{StaticResource BottomButtonStyle}"
-                        ToolTipService.ToolTip="Favorite" />-->
                 <Button x:Name="screen_capture_Button"
                         Click="screen_capture_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xF406;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xF406;}"
                         IsEnabled="False"
                         Style="{StaticResource BottomButtonStyle}"
                         ToolTipService.ToolTip="{x:Bind ViewModel.Game.SelectedTarget.ScreenCaptureHotkey, Mode=OneWay}" />
                 <Button x:Name="library_Button"
                         Click="library_Button_Click"
-                        Content="{mui:FontIcon Glyph=&#xE8F1;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xE8F1;}"
                         Style="{StaticResource BottomButtonStyle}" />
                 <Button x:Name="more_Button"
-                        Content="{mui:FontIcon Glyph=&#xE712;}"
+                        Content="{mui:FontIcon FontSize={StaticResource BottomButtonIconSize},
+                                               Glyph=&#xE712;}"
                         Style="{StaticResource BottomButtonStyle}">
                     <Button.Flyout>
                         <MenuFlyout Placement="RightEdgeAlignedBottom">

@@ -33,7 +33,7 @@
                     Background="Transparent"
                     BorderBrush="Transparent"
                     Click="pick_startup_name_button_Click">
-                <FontIcon FontSize="16" Glyph="&#xE712;" />
+                    <FontIcon FontSize="{ThemeResource TextBoxIconFontSize}" Glyph="&#xE712;" />
             </Button>
         </Grid>
         <local:HeaderedTextBox x:Uid="LocalizationInfo_Description"
