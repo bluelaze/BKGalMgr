@@ -354,12 +354,14 @@
                                                        Text="{x:Bind PublishDate, Mode=OneWay, Converter={StaticResource DateTimeFormatStringConverter}, ConverterParameter='d'}" />
                                             <controls:IconTextBlock Grid.Column="3"
                                                                     Margin="8,0,0,0"
+                                                                    x:Phase="1"
                                                                     Foreground="{ThemeResource NpTextColorSecondaryBrush}"
                                                                     Glyph="&#xE768;"
                                                                     Text="{x:Bind LastPlayDate, Mode=OneWay}" />
                                             <controls:IconTextBlock x:Name="playedtime_IconTextBlock"
                                                                     Grid.Column="4"
                                                                     Margin="8,0,0,0"
+                                                                    x:Phase="1"
                                                                     Foreground="{ThemeResource NpTextColorSecondaryBrush}"
                                                                     Glyph="&#xE7FC;"
                                                                     Tapped="playedtime_IconTextBlock_Tapped"
@@ -559,9 +561,28 @@
                           Padding="8,40,0,0"
                           ItemsSource="{x:Bind ViewModel.SelectedRepository.GamesView, Mode=OneWay}"
                           SelectionMode="Single">
+                    <GridView.Resources>
+                        <animations:EventAnimationCollection x:Key="CardHoverAnimations">
+                            <animations:EventAnimation EventName="PointerEntered">
+                                <animations:EventAnimation.Animation>
+                                    <manimations:AnimationSet>
+                                        <manimations:TranslationAnimation To="0,-4,0" Duration="0:0:0.3" />
+                                    </manimations:AnimationSet>
+                                </animations:EventAnimation.Animation>
+                            </animations:EventAnimation>
+                            <animations:EventAnimation EventName="PointerExited">
+                                <animations:EventAnimation.Animation>
+                                    <manimations:AnimationSet>
+                                        <manimations:TranslationAnimation To="0" Duration="0:0:0.3" />
+                                    </manimations:AnimationSet>
+                                </animations:EventAnimation.Animation>
+                            </animations:EventAnimation>
+                        </animations:EventAnimationCollection>
+                    </GridView.Resources>
                     <GridView.ItemContainerStyle>
                         <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
                             <Setter Property="Margin" Value="0,0,16,16" />
+                            <Setter Property="animations:EventAnimations.Items" Value="{StaticResource CardHoverAnimations}" />
                         </Style>
                     </GridView.ItemContainerStyle>
                     <GridView.ItemsPanel>
@@ -574,266 +595,251 @@
                     </GridView.ItemsPanel>
                     <GridView.ItemTemplate>
                         <DataTemplate x:DataType="vm:GameInfo">
-                            <GridViewItem>
-                                <manimations:Explicit.Animations>
-                                    <manimations:AnimationSet x:Name="PointerOver_AnimationSet">
-                                        <manimations:TranslationAnimation To="0,-4,0" Duration="0:0:0.3" />
-                                    </manimations:AnimationSet>
-                                    <manimations:AnimationSet x:Name="Normal_AnimationSet">
-                                        <manimations:TranslationAnimation To="0" Duration="0:0:0.3" />
-                                    </manimations:AnimationSet>
-                                </manimations:Explicit.Animations>
-
-                                <Grid Width="220"
-                                      Height="490"
-                                      Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid Width="220"
+                                  Height="490"
+                                  Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_Folder"
+                                                        Command="{x:Bind OpenJsonFolderCommand}"
+                                                        Icon="{mui:FontIcon Glyph=&#xE838;}" />
+                                        <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_In_Bangumi"
+                                                        Command="{x:Bind OpenInBangumiCommand}"
+                                                        IsEnabled="{x:Bind BangumiSubjectId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}">
+                                            <MenuFlyoutItem.Icon>
+                                                <ImageIcon Source="{ThemeResource BangumiIcon}" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_In_2DFan"
+                                                        Command="{x:Bind OpenIn2DFanCommand}"
+                                                        IsEnabled="{x:Bind T2DFanSubjectId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}">
+                                            <MenuFlyoutItem.Icon>
+                                                <ImageIcon Source="{ThemeResource T2DFanIcon}" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutSubItem x:Uid="Commom_MenuItem_Mosaic" Icon="{mui:FontIcon Glyph=&#xF463;}">
+                                            <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_None" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=None}" />
+                                            <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Small" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Small}" />
+                                            <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Medium" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Medium}" />
+                                            <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Big" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Big}" />
+                                        </MenuFlyoutSubItem>
+                                        <MenuFlyoutSubItem x:Uid="Commom_MenuItem_Shopping_Site" Icon="{mui:FontIcon Glyph=&#xE7BF;}">
+                                            <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInGetchuCommand}"
+                                                            IsEnabled="{x:Bind ShoppingInfo.GetchuProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
+                                                            Text="Getchu" />
+                                            <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInDMMCommand}"
+                                                            IsEnabled="{x:Bind ShoppingInfo.DMMProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
+                                                            Text="DMM" />
+                                            <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInDLsiteCommand}"
+                                                            IsEnabled="{x:Bind ShoppingInfo.DLsiteProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
+                                                            Text="DLsite" />
+                                            <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInMelonbooksCommand}"
+                                                            IsEnabled="{x:Bind ShoppingInfo.MelonbooksProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
+                                                            Text="Melonbooks" />
+                                        </MenuFlyoutSubItem>
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Click="gallery_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xE8B9;}"
+                                                        Text="GALLERY" />
+                                        <MenuFlyoutItem Click="special_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xECA5;}"
+                                                        Text="SPECIAL" />
+                                        <MenuFlyoutItem Click="screenshot_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xF408;}"
+                                                        Text="SCREENSHOT" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem x:Uid="Commom_MenuItem_Pin"
+                                                        Click="pin_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xE718;}"
+                                                        Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=True}" />
+                                        <MenuFlyoutItem x:Uid="Commom_MenuItem_Unpin"
+                                                        Click="pin_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xE77A;}"
+                                                        Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        <MenuFlyoutItem Click="pinvalue_MenuFlyoutItem_Click"
+                                                        Icon="{mui:FontIcon Glyph=&#xE840;}"
+                                                        IsEnabled="{x:Bind IsPinned, Mode=OneWay}"
+                                                        Text="{x:Bind PinValue, Mode=OneWay}">
+                                            <FlyoutBase.AttachedFlyout>
+                                                <Flyout Placement="Bottom">
+                                                    <Grid>
+                                                        <NumberBox LargeChange="10"
+                                                                   SmallChange="10"
+                                                                   SpinButtonPlacementMode="Inline"
+                                                                   Value="{x:Bind PinValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                                                    </Grid>
+                                                </Flyout>
+                                            </FlyoutBase.AttachedFlyout>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{x:Bind CreateDate, Mode=OneTime}" />
+                                    </MenuFlyout>
+                                </Grid.ContextFlyout>
+                                <interactivity:Interaction.Behaviors>
+                                    <interactivity:EventTriggerBehavior EventName="PointerEntered">
+                                        <interactivity:ChangePropertyAction PropertyName="Visibility"
+                                                                            TargetObject="{Binding ElementName=play_Button}"
+                                                                            Value="Visible" />
+                                    </interactivity:EventTriggerBehavior>
+                                    <interactivity:EventTriggerBehavior EventName="PointerExited">
+                                        <interactivity:ChangePropertyAction PropertyName="Visibility"
+                                                                            TargetObject="{Binding ElementName=play_Button}"
+                                                                            Value="Collapsed" />
+                                    </interactivity:EventTriggerBehavior>
+                                </interactivity:Interaction.Behaviors>
+                                <Image Height="330"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       helpers:ImageLoadHelper.DecodePixelHeight="330"
+                                       helpers:ImageLoadHelper.MosaicType="{x:Bind Mosaic, Mode=OneWay}"
+                                       helpers:ImageLoadHelper.UriSource="{x:Bind Cover, Mode=OneWay}"
+                                       Stretch="UniformToFill">
+                                    <ToolTipService.ToolTip>
+                                        <ToolTip MaxWidth="1080"
+                                                 MaxHeight="720"
+                                                 Placement="Right">
+                                            <ToolTip.Content>
+                                                <Image helpers:ImageLoadHelper.UriSource="{x:Bind Cover, Mode=OneWay}" />
+                                            </ToolTip.Content>
+                                        </ToolTip>
+                                    </ToolTipService.ToolTip>
+                                </Image>
+                                <Grid Grid.Row="1"
+                                      Padding="8,16,8,4"
+                                      RowSpacing="8">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
+                                        <RowDefinition Height="13" />
                                     </Grid.RowDefinitions>
-                                    <Grid.ContextFlyout>
-                                        <MenuFlyout>
-                                            <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_Folder"
-                                                            Command="{x:Bind OpenJsonFolderCommand}"
-                                                            Icon="{mui:FontIcon Glyph=&#xE838;}" />
-                                            <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_In_Bangumi"
-                                                            Command="{x:Bind OpenInBangumiCommand}"
-                                                            IsEnabled="{x:Bind BangumiSubjectId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}">
-                                                <MenuFlyoutItem.Icon>
-                                                    <ImageIcon Source="{ThemeResource BangumiIcon}" />
-                                                </MenuFlyoutItem.Icon>
-                                            </MenuFlyoutItem>
-                                            <MenuFlyoutItem x:Uid="Commom_MenuItem_Open_In_2DFan"
-                                                            Command="{x:Bind OpenIn2DFanCommand}"
-                                                            IsEnabled="{x:Bind T2DFanSubjectId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}">
-                                                <MenuFlyoutItem.Icon>
-                                                    <ImageIcon Source="{ThemeResource T2DFanIcon}" />
-                                                </MenuFlyoutItem.Icon>
-                                            </MenuFlyoutItem>
-                                            <MenuFlyoutSubItem x:Uid="Commom_MenuItem_Mosaic" Icon="{mui:FontIcon Glyph=&#xF463;}">
-                                                <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_None" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=None}" />
-                                                <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Small" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Small}" />
-                                                <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Medium" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Medium}" />
-                                                <ToggleMenuFlyoutItem x:Uid="Commom_MenuItem_Mosaic_Big" IsChecked="{x:Bind Mosaic, Mode=TwoWay, Converter={StaticResource EnumCompareConveretr}, ConverterParameter=Big}" />
-                                            </MenuFlyoutSubItem>
-                                            <MenuFlyoutSubItem x:Uid="Commom_MenuItem_Shopping_Site" Icon="{mui:FontIcon Glyph=&#xE7BF;}">
-                                                <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInGetchuCommand}"
-                                                                IsEnabled="{x:Bind ShoppingInfo.GetchuProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
-                                                                Text="Getchu" />
-                                                <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInDMMCommand}"
-                                                                IsEnabled="{x:Bind ShoppingInfo.DMMProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
-                                                                Text="DMM" />
-                                                <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInDLsiteCommand}"
-                                                                IsEnabled="{x:Bind ShoppingInfo.DLsiteProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
-                                                                Text="DLsite" />
-                                                <MenuFlyoutItem Command="{x:Bind ShoppingInfo.OpenInMelonbooksCommand}"
-                                                                IsEnabled="{x:Bind ShoppingInfo.MelonbooksProductId, Mode=OneWay, Converter={StaticResource EmptyStringToBoolConverter}, FallbackValue=False}"
-                                                                Text="Melonbooks" />
-                                            </MenuFlyoutSubItem>
-                                            <MenuFlyoutSeparator />
-                                            <MenuFlyoutItem Click="gallery_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xE8B9;}"
-                                                            Text="GALLERY" />
-                                            <MenuFlyoutItem Click="special_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xECA5;}"
-                                                            Text="SPECIAL" />
-                                            <MenuFlyoutItem Click="screenshot_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xF408;}"
-                                                            Text="SCREENSHOT" />
-                                            <MenuFlyoutSeparator />
-                                            <MenuFlyoutItem x:Uid="Commom_MenuItem_Pin"
-                                                            Click="pin_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xE718;}"
-                                                            Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=True}" />
-                                            <MenuFlyoutItem x:Uid="Commom_MenuItem_Unpin"
-                                                            Click="pin_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xE77A;}"
-                                                            Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <MenuFlyoutItem Click="pinvalue_MenuFlyoutItem_Click"
-                                                            Icon="{mui:FontIcon Glyph=&#xE840;}"
-                                                            IsEnabled="{x:Bind IsPinned, Mode=OneWay}"
-                                                            Text="{x:Bind PinValue, Mode=OneWay}">
-                                                <FlyoutBase.AttachedFlyout>
-                                                    <Flyout Placement="Bottom">
-                                                        <Grid>
-                                                            <NumberBox LargeChange="10"
-                                                                       SmallChange="10"
-                                                                       SpinButtonPlacementMode="Inline"
-                                                                       Value="{x:Bind PinValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
-                                                        </Grid>
-                                                    </Flyout>
-                                                </FlyoutBase.AttachedFlyout>
-                                            </MenuFlyoutItem>
-                                            <MenuFlyoutItem Icon="{mui:FontIcon Glyph='&#xEC92;'}" Text="{x:Bind CreateDate, Mode=OneTime}" />
-                                        </MenuFlyout>
-                                    </Grid.ContextFlyout>
-                                    <interactivity:Interaction.Behaviors>
-                                        <interactivity:EventTriggerBehavior EventName="PointerEntered">
-                                            <animations:StartAnimationActionWrapper Animation="{Binding ElementName=PointerOver_AnimationSet}" />
-                                            <interactivity:ChangePropertyAction PropertyName="Visibility"
-                                                                                TargetObject="{Binding ElementName=play_Button}"
-                                                                                Value="Visible" />
-                                        </interactivity:EventTriggerBehavior>
-                                        <interactivity:EventTriggerBehavior EventName="PointerExited">
-                                            <animations:StartAnimationActionWrapper Animation="{Binding ElementName=Normal_AnimationSet}" />
-                                            <interactivity:ChangePropertyAction PropertyName="Visibility"
-                                                                                TargetObject="{Binding ElementName=play_Button}"
-                                                                                Value="Collapsed" />
-                                        </interactivity:EventTriggerBehavior>
-                                    </interactivity:Interaction.Behaviors>
-                                    <Image Height="330"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"
-                                           helpers:ImageLoadHelper.DecodePixelHeight="330"
-                                           helpers:ImageLoadHelper.MosaicType="{x:Bind Mosaic, Mode=OneWay}"
-                                           helpers:ImageLoadHelper.UriSource="{x:Bind Cover, Mode=OneWay}"
-                                           Stretch="UniformToFill">
-                                        <ToolTipService.ToolTip>
-                                            <ToolTip MaxWidth="1080"
-                                                     MaxHeight="720"
-                                                     Placement="Right">
-                                                <ToolTip.Content>
-                                                    <Image helpers:ImageLoadHelper.UriSource="{x:Bind Cover, Mode=OneWay}" />
-                                                </ToolTip.Content>
-                                            </ToolTip>
-                                        </ToolTipService.ToolTip>
-                                    </Image>
-                                    <Grid Grid.Row="1"
-                                          Padding="8,16,8,4"
-                                          RowSpacing="8">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="*" />
-                                            <RowDefinition Height="13" />
-                                        </Grid.RowDefinitions>
-                                        <Grid.Resources>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="FontSize" Value="11" />
-                                                <Setter Property="LineHeight" Value="13" />
-                                                <Setter Property="Foreground" Value="{ThemeResource NpTextColorSecondaryBrush}" />
-                                                <Setter Property="VerticalAlignment" Value="Center" />
-                                            </Style>
-                                        </Grid.Resources>
+                                    <Grid.Resources>
+                                        <x:Double x:Key="SelectorBarItemSpacing">4</x:Double>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontSize" Value="11" />
+                                            <Setter Property="LineHeight" Value="13" />
+                                            <Setter Property="Foreground" Value="{ThemeResource NpTextColorSecondaryBrush}" />
+                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                        </Style>
+                                    </Grid.Resources>
 
-                                        <StackPanel>
-                                            <HyperlinkButton Padding="0"
-                                                             HorizontalContentAlignment="Left"
-                                                             Click="gamename_linkbutton_Click">
-                                                <HyperlinkButton.Content>
-                                                    <TextBlock MaxHeight="48"
-                                                               FontSize="16"
-                                                               FontWeight="Bold"
-                                                               Foreground="{ThemeResource NpTextColorPrimaryBrush}"
-                                                               Text="{x:Bind Name, Mode=OneWay}"
-                                                               TextTrimming="CharacterEllipsis"
-                                                               TextWrapping="WrapWholeWords" />
-                                                </HyperlinkButton.Content>
-                                            </HyperlinkButton>
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <HyperlinkButton Padding="0" Click="website_HyperlinkButton_Click">
-                                                    <HyperlinkButton.Content>
-                                                        <TextBlock FontSize="12"
-                                                                   LineHeight="16"
-                                                                   Text="{x:Bind Company, Mode=OneWay}" />
-                                                    </HyperlinkButton.Content>
-                                                </HyperlinkButton>
-                                                <TextBlock Grid.Column="1"
-                                                           VerticalAlignment="Center"
-                                                           FontSize="12"
-                                                           Text="{x:Bind PublishDate, Mode=OneWay, Converter={StaticResource DateTimeFormatStringConverter}, ConverterParameter='d'}" />
-                                            </Grid>
-                                        </StackPanel>
-
-                                        <StackPanel Grid.Row="1"
-                                                    HorizontalAlignment="Left"
-                                                    Orientation="Horizontal"
-                                                    Spacing="16">
-
-                                            <controls:MetadataControl FontSize="11"
-                                                                      Foreground="{ThemeResource NpTextColorTertiaryBrush}"
-                                                                      ItemClick="MetadataControl_ItemClick"
-                                                                      ItemsSource="{x:Bind Scenario, Mode=OneTime}"
-                                                                      MaxCount="2"
-                                                                      Separator="、" />
-
-                                            <controls:MetadataControl FontSize="11"
-                                                                      Foreground="{ThemeResource NpTextColorTertiaryBrush}"
-                                                                      ItemClick="MetadataControl_ItemClick"
-                                                                      ItemsSource="{x:Bind Artist, Mode=OneTime}"
-                                                                      MaxCount="2"
-                                                                      Separator="、" />
-                                        </StackPanel>
-                                        <ContentControl Grid.Row="2" VerticalContentAlignment="Bottom">
-                                            <ItemsView IsItemInvokedEnabled="True"
-                                                       ItemInvoked="tag_ItemsView_ItemInvoked"
-                                                       ItemsSource="{x:Bind Group, Mode=OneTime}"
-                                                       SelectionMode="None"
-                                                       Visibility="{x:Bind Group, Mode=OneWay, Converter={StaticResource CollectionVisibilityConverter}}">
-                                                <ItemsView.Layout>
-                                                    <mcontrols:WrapLayout HorizontalSpacing="6" VerticalSpacing="4" />
-                                                </ItemsView.Layout>
-                                                <ItemsView.ItemTemplate>
-                                                    <DataTemplate x:DataType="x:String">
-                                                        <ItemContainer Background="{ThemeResource NpBackgroundColorPurpleBrush}" CornerRadius="6">
-                                                            <TextBlock Margin="6,2,6,3"
-                                                                       FontSize="11"
-                                                                       Foreground="{ThemeResource NpTextColorPurpleBrush}"
-                                                                       Text="{x:Bind}" />
-                                                        </ItemContainer>
-                                                    </DataTemplate>
-                                                </ItemsView.ItemTemplate>
-                                            </ItemsView>
-                                        </ContentControl>
-                                        <Grid Grid.Row="3" RowSpacing="2">
+                                    <StackPanel>
+                                        <HyperlinkButton Padding="0"
+                                                         HorizontalContentAlignment="Left"
+                                                         Click="gamename_linkbutton_Click">
+                                            <HyperlinkButton.Content>
+                                                <TextBlock MaxHeight="48"
+                                                           FontSize="16"
+                                                           FontWeight="Bold"
+                                                           Foreground="{ThemeResource NpTextColorPrimaryBrush}"
+                                                           Text="{x:Bind Name, Mode=OneWay}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           TextWrapping="WrapWholeWords" />
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Margin="0,0,4,0"
-                                                       FontSize="11"
-                                                       Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                       Style="{StaticResource IconTextStyle}"
-                                                       Text="&#xE768;" />
-                                            <TextBlock Grid.Column="1" Text="{x:Bind LastPlayDate, Mode=OneWay}" />
-                                            <TextBlock Grid.Column="2"
-                                                       HorizontalAlignment="Center"
-                                                       FontSize="11"
-                                                       Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                                       Style="{StaticResource IconTextStyle}"
-                                                       Text="&#xE840;"
-                                                       Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                            <TextBlock Grid.Column="3"
-                                                       Margin="0,0,4,0"
-                                                       FontSize="11"
-                                                       Foreground="{ThemeResource NpTextColorSecondaryBrush}"
-                                                       Style="{StaticResource IconTextStyle}"
-                                                       Text="&#xE7FC;" />
-                                            <TextBlock Grid.Column="4" Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
+                                            <HyperlinkButton Padding="0" Click="website_HyperlinkButton_Click">
+                                                <HyperlinkButton.Content>
+                                                    <TextBlock FontSize="12"
+                                                               LineHeight="16"
+                                                               Text="{x:Bind Company, Mode=OneWay}" />
+                                                </HyperlinkButton.Content>
+                                            </HyperlinkButton>
+                                            <TextBlock Grid.Column="1"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       Text="{x:Bind PublishDate, Mode=OneWay, Converter={StaticResource DateTimeFormatStringConverter}, ConverterParameter='d'}" />
                                         </Grid>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="1"
+                                                HorizontalAlignment="Left"
+                                                Orientation="Horizontal"
+                                                Spacing="16">
+
+                                        <controls:MetadataControl FontSize="11"
+                                                                  Foreground="{ThemeResource NpTextColorTertiaryBrush}"
+                                                                  ItemClick="MetadataControl_ItemClick"
+                                                                  ItemsSource="{x:Bind Scenario, Mode=OneTime}"
+                                                                  MaxCount="2"
+                                                                  Separator="、" />
+
+                                        <controls:MetadataControl FontSize="11"
+                                                                  Foreground="{ThemeResource NpTextColorTertiaryBrush}"
+                                                                  ItemClick="MetadataControl_ItemClick"
+                                                                  ItemsSource="{x:Bind Artist, Mode=OneTime}"
+                                                                  MaxCount="2"
+                                                                  Separator="、" />
+                                    </StackPanel>
+                                    <ContentControl Grid.Row="2" VerticalContentAlignment="Bottom">
+                                        <ItemsView IsItemInvokedEnabled="True"
+                                                   ItemInvoked="tag_ItemsView_ItemInvoked"
+                                                   ItemsSource="{x:Bind Group, Mode=OneTime}"
+                                                   SelectionMode="None"
+                                                   Visibility="{x:Bind Group, Mode=OneWay, Converter={StaticResource CollectionVisibilityConverter}}">
+                                            <ItemsView.Layout>
+                                                <mcontrols:WrapLayout HorizontalSpacing="6" VerticalSpacing="4" />
+                                            </ItemsView.Layout>
+                                            <ItemsView.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <ItemContainer Background="{ThemeResource NpBackgroundColorPurpleBrush}" CornerRadius="6">
+                                                        <TextBlock Margin="6,2,6,3"
+                                                                   FontSize="11"
+                                                                   Foreground="{ThemeResource NpTextColorPurpleBrush}"
+                                                                   Text="{x:Bind}" />
+                                                    </ItemContainer>
+                                                </DataTemplate>
+                                            </ItemsView.ItemTemplate>
+                                        </ItemsView>
+                                    </ContentControl>
+                                    <Grid Grid.Row="3" RowSpacing="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <controls:IconTextBlock x:Phase="1"
+                                                                FontSize="11"
+                                                                Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                                                Glyph="&#xE768;"
+                                                                Text="{x:Bind LastPlayDate, Mode=OneWay}" />
+                                        <TextBlock Grid.Column="1"
+                                                   HorizontalAlignment="Center"
+                                                   x:Phase="1"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                   Style="{StaticResource IconTextStyle}"
+                                                   Text="&#xE840;"
+                                                   Visibility="{x:Bind IsPinned, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        <controls:IconTextBlock Grid.Column="2"
+                                                                x:Phase="1"
+                                                                FontSize="11"
+                                                                Foreground="{ThemeResource NpTextColorSecondaryBrush}"
+                                                                Glyph="&#xE7FC;"
+                                                                Text="{x:Bind PlayedTime, Mode=OneWay, Converter={StaticResource TimeSpanFormatStringConverter}, ConverterParameter='hhmmss'}" />
                                     </Grid>
-                                    <Button x:Name="play_Button"
-                                            Grid.Row="0"
-                                            Width="40"
-                                            Height="40"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Bottom"
-                                            Background="{ThemeResource SystemControlAcrylicElementBrush}"
-                                            BorderBrush="{x:Null}"
-                                            Click="play_Button_Click"
-                                            Content="{mui:FontIcon FontSize=16,
-                                                                   Glyph=&#xE736;}"
-                                            Opacity="0.6"
-                                            Visibility="Collapsed" />
                                 </Grid>
-                            </GridViewItem>
+                                <Button x:Name="play_Button"
+                                        Grid.Row="0"
+                                        Width="40"
+                                        Height="40"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        Background="{ThemeResource SystemControlAcrylicElementBrush}"
+                                        BorderBrush="{x:Null}"
+                                        Click="play_Button_Click"
+                                        Content="{mui:FontIcon FontSize=16,
+                                                               Glyph=&#xE736;}"
+                                        Opacity="0.6"
+                                        Visibility="Collapsed" />
+                            </Grid>
                         </DataTemplate>
                     </GridView.ItemTemplate>
                 </GridView>
